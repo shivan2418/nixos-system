@@ -127,6 +127,7 @@
   #  wget
    brave
    claude-code
+   fastfetch
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
