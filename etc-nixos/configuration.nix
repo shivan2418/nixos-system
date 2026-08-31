@@ -87,30 +87,18 @@
   # Hide unused HDMI dummy sinks (pro-output-7/8) alongside the real audio
   # + external Dell HDMI (pro-output-3). Declarative replacement for the file
   # that used to live at ~/.config/wireplumber/wireplumber.conf.d/.
-  environment.etc."wireplumber/wireplumber.conf.d/51-disable-unused-hdmi.conf".text = ''
-    monitor.alsa.rules = [
+  services.pipewire.wireplumber.extraConfig."51-disable-unused-hdmi" = {
+    "monitor.alsa.rules" = [
       {
-        matches = [
-          { node.name = "alsa_output.pci-0000_00_1f.3.pro-output-7" }
-        ]
-        actions = {
-          update-props = {
-            node.disabled = true
-          }
-        }
+        matches = [ { "node.name" = "alsa_output.pci-0000_00_1f.3.pro-output-7"; } ];
+        actions = { "update-props"."node.disabled" = true; };
       }
       {
-        matches = [
-          { node.name = "alsa_output.pci-0000_00_1f.3.pro-output-8" }
-        ]
-        actions = {
-          update-props = {
-            node.disabled = true
-          }
-        }
+        matches = [ { "node.name" = "alsa_output.pci-0000_00_1f.3.pro-output-8"; } ];
+        actions = { "update-props"."node.disabled" = true; };
       }
-    ]
-  '';
+    ];
+  };
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
@@ -145,8 +133,11 @@
 
   programs.git = {
     enable = true;
-    userName = "Emil";
-    userEmail = "shivan@shivan.dk";
+    config = {
+      user.name = "Emil";
+      user.email = "shivan@shivan.dk";
+      init.defaultBranch = "main";
+    };
   };
 
 
