@@ -117,6 +117,13 @@
   # Install firefox.
   programs.firefox.enable = true;
 
+  # Steam. Pulls in the runtime, 32-bit graphics libs (via hardware.graphics),
+  # and opens firewall ports needed for Remote Play controllers/streaming.
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+  };
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
